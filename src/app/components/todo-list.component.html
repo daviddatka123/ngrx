@@ -1,0 +1,168 @@
+<div class="todo-wrapper">
+  <div class="todo-container">
+
+    <!-- Header -->
+    <div class="todo-header">
+      <h1 class="todo-title">
+        <span class="title-icon">✓</span>
+        Todo List
+      </h1>
+      <p class="todo-subtitle">NgRx State Management</p>
+    </div>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <div class="input-group">
+        <input
+          type="text"
+          class="todo-input"
+          placeholder="ახალი დავალების დამატება..."
+          [(ngModel)]="newTodoTitle"
+          (keydown)="onKeyDown($event)"
+          maxlength="100"
+        />
+        <button
+          class="add-btn"
+          (click)="onAddTodo()"
+          [disabled]="!newTodoTitle.trim()"
+        >
+          <span>+</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button
+        class="filter-btn"
+        [class.active]="filter === 'all'"
+        (click)="filter = 'all'"
+      >
+        ყველა
+        <span class="badge" *ngIf="todos$ | async as todos">{{ todos.length }}</span>
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="filter === 'active'"
+        (click)="filter = 'active'"
+      >
+        აქტიური
+        <span class="badge" *ngIf="activeTodos$ | async as active">{{ active.length }}</span>
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="filter === 'completed'"
+        (click)="filter = 'completed'"
+      >
+        დასრულებული
+        <span class="badge completed-badge" *ngIf="completedTodos$ | async as done">{{ done.length }}</span>
+      </button>
+    </div>
+
+    <!-- Todo List -->
+    <div class="todo-list">
+      <ng-container *ngIf="getFilteredTodos() | async as todos">
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="todos.length === 0">
+          <div class="empty-icon">📭</div>
+          <p>სია ცარიელია</p>
+        </div>
+
+        <!-- Todo Items -->
+        <div
+          class="todo-item"
+          *ngFor="let todo of todos; trackBy: trackById"
+          [class.completed]="todo.completed"
+          [class.editing]="editingId === todo.id"
+        >
+
+          <!-- View Mode -->
+          <ng-container *ngIf="editingId !== todo.id">
+            <!-- Checkbox - TOGGLE Action -->
+            <button
+              class="checkbox-btn"
+              [class.checked]="todo.completed"
+              (click)="onToggleTodo(todo.id)"
+              [title]="todo.completed ? 'მონიშვნის მოხსნა' : 'დასრულებულად მონიშვნა'"
+            >
+              <span *ngIf="todo.completed">✓</span>
+            </button>
+
+            <!-- Title -->
+            <span class="todo-text" (dblclick)="startEditing(todo)">
+              {{ todo.title }}
+            </span>
+
+            <!-- Actions -->
+            <div class="todo-actions">
+              <!-- EDIT Button -->
+              <button
+                class="action-btn edit-btn"
+                (click)="startEditing(todo)"
+                title="რედაქტირება"
+              >
+                ✏️
+              </button>
+
+              <!-- REMOVE Action -->
+              <button
+                class="action-btn delete-btn"
+                (click)="onRemoveTodo(todo.id)"
+                title="წაშლა"
+              >
+                🗑️
+              </button>
+            </div>
+          </ng-container>
+
+          <!-- Edit Mode -->
+          <ng-container *ngIf="editingId === todo.id">
+            <input
+              type="text"
+              class="edit-input"
+              [(ngModel)]="editingTitle"
+              (keydown.enter)="onUpdateTodo(todo.id)"
+              (keydown.escape)="cancelEditing()"
+              autofocus
+            />
+            <div class="edit-actions">
+              <!-- UPDATE Action -->
+              <button
+                class="action-btn save-btn"
+                (click)="onUpdateTodo(todo.id)"
+                title="შენახვა"
+              >
+                ✅
+              </button>
+              <button
+                class="action-btn cancel-btn"
+                (click)="cancelEditing()"
+                title="გაუქმება"
+              >
+                ❌
+              </button>
+            </div>
+          </ng-container>
+
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Footer Stats -->
+    <div class="todo-footer" *ngIf="todos$ | async as todos">
+      <ng-container *ngIf="todos.length > 0">
+        <span class="footer-stat">
+          სულ: <strong>{{ todos.length }}</strong>
+        </span>
+        <span class="footer-stat active">
+          აქტიური: <strong>{{ (activeTodos$ | async)?.length || 0 }}</strong>
+        </span>
+        <span class="footer-stat done">
+          დასრულებული: <strong>{{ (completedTodos$ | async)?.length || 0 }}</strong>
+        </span>
+      </ng-container>
+    </div>
+
+  </div>
+</div>

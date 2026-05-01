@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=BenchNine:wght@400;700&family=Noto+Sans+Georgian:wght@300;400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:host {
+  display: block;
+  font-family: 'Noto Sans Georgian', sans-serif;
+}
+
+.todo-wrapper {
+  min-height: 100vh;
+  background: #0f0f13;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* Container */
+.todo-container {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Header */
+.todo-header {
+  margin-bottom: 40px;
+  border-left: 3px solid #e8c547;
+  padding-left: 16px;
+}
+
+.todo-title {
+  font-family: 'BenchNine', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #f0ece2;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-icon {
+  color: #e8c547;
+  font-size: 2rem;
+}
+
+.todo-subtitle {
+  font-size: 0.75rem;
+  color: #555;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Input Section */
+.input-section {
+  margin-bottom: 28px;
+}
+
+.input-group {
+  display: flex;
+  gap: 0;
+  border: 1px solid #2a2a35;
+  background: #16161e;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+  color: #e0dbd0;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.todo-input::placeholder {
+  color: #3a3a48;
+}
+
+.todo-input:focus {
+  background: #1c1c26;
+}
+
+.add-btn {
+  width: 50px;
+  background: #e8c547;
+  border: none;
+  color: #0f0f13;
+  font-size: 1.6rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: #f5d55a;
+}
+
+.add-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.add-btn:disabled {
+  background: #2a2a35;
+  color: #444;
+  cursor: not-allowed;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #1e1e28;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 10px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #555;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: -1px;
+}
+
+.filter-btn:hover {
+  color: #aaa;
+}
+
+.filter-btn.active {
+  color: #e8c547;
+  border-bottom-color: #e8c547;
+}
+
+.badge {
+  background: #1e1e28;
+  color: #666;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.filter-btn.active .badge {
+  background: rgba(232, 197, 71, 0.15);
+  color: #e8c547;
+}
+
+.completed-badge {
+  background: rgba(72, 199, 116, 0.1);
+  color: #48c774;
+}
+
+/* Todo List */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #333;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* Todo Item */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #16161e;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+  min-height: 56px;
+}
+
+.todo-item:hover {
+  background: #1c1c26;
+  border-left-color: #2a2a40;
+}
+
+.todo-item.completed {
+  border-left-color: #48c774;
+  opacity: 0.6;
+}
+
+.todo-item.editing {
+  border-left-color: #e8c547;
+  background: #1c1c26;
+}
+
+/* Checkbox */
+.checkbox-btn {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 1.5px solid #333;
+  background: transparent;
+  color: #48c774;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  border-radius: 2px;
+}
+
+.checkbox-btn:hover {
+  border-color: #48c774;
+  background: rgba(72, 199, 116, 0.05);
+}
+
+.checkbox-btn.checked {
+  border-color: #48c774;
+  background: rgba(72, 199, 116, 0.15);
+}
+
+/* Todo Text */
+.todo-text {
+  flex: 1;
+  color: #c8c4ba;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s;
+  word-break: break-word;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #444;
+}
+
+/* Action Buttons */
+.todo-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.todo-item:hover .todo-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: background 0.15s;
+  padding: 0;
+}
+
+.edit-btn:hover {
+  background: rgba(232, 197, 71, 0.1);
+}
+
+.delete-btn:hover {
+  background: rgba(255, 82, 82, 0.1);
+}
+
+/* Edit Input */
+.edit-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e8c547;
+  color: #f0ece2;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  padding: 2px 0;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.save-btn:hover {
+  background: rgba(72, 199, 116, 0.1);
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 82, 82, 0.1);
+}
+
+/* Footer */
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #12121a;
+  border-top: 1px solid #1a1a24;
+}
+
+.footer-stat {
+  font-size: 0.75rem;
+  color: #444;
+  letter-spacing: 0.5px;
+}
+
+.footer-stat strong {
+  color: #666;
+}
+
+.footer-stat.active strong {
+  color: #e8c547;
+}
+
+.footer-stat.done strong {
+  color: #48c774;
+}
